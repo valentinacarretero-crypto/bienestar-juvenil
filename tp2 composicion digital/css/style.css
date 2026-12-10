@@ -1,0 +1,1303 @@
+/* ==========================================================================
+   TIPOGRAFÍAS Y VARIABLES - SISTEMA DE DISEÑO
+   TP2 Composición Digital: "¿Cuánto estás cargando?"
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..900;1,9..40,300..900&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&display=swap');
+
+/* Fuentes locales con respaldo */
+@font-face {
+    font-family: "DM Sans Local";
+    src: url("font/DMSans-VariableFont_opsz,wght.ttf") format("truetype");
+    font-weight: 100 1000;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Fraunces Local";
+    src: url("font/Fraunces-VariableFont_SOFT,WONK,opsz,wght.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+}
+
+/* Paleta cromática oficial del proyecto */
+:root {
+    --color-primario: #64638c;
+    /* Púrpura grisáceo / Índigo suave */
+    --color-secundario: #fbb236;
+    /* Ámbar / Mostaza cálido */
+    --color-terciario: #839583;
+    /* Verde salvia sereno */
+    --color-cuaternario: #cc8261;
+    /* Terracota / Teja cálido */
+
+    /* Variantes translúcidas y neutras */
+    --color-primario-light: rgba(100, 99, 140, 0.12);
+    --color-secundario-light: rgba(251, 178, 54, 0.16);
+    --color-terciario-light: rgba(131, 149, 131, 0.16);
+    --color-cuaternario-light: rgba(204, 130, 97, 0.14);
+
+    --bg-page: #fbf9f6;
+    --bg-card: #ffffff;
+    --text-primary: #2d2c38;
+    --text-muted: #6c6b79;
+    --text-light: #8e8d9c;
+    --border-color: rgba(100, 99, 140, 0.14);
+    --border-radius-pill: 999px;
+    --border-radius-card: 20px;
+    --shadow-soft: 0 10px 30px rgba(100, 99, 140, 0.08);
+    --shadow-hover: 0 16px 40px rgba(100, 99, 140, 0.14);
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* ==========================================================================
+   ESTILOS GENERALES Y RESET
+   ========================================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: "DM Sans Local", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    position: relative;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Fraunces Local", "Fraunces", Georgia, serif;
+    color: var(--color-primario);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+p {
+    font-family: "DM Sans Local", "DM Sans", sans-serif;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+a {
+    color: var(--color-primario);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--color-cuaternario);
+}
+
+/* ==========================================================================
+   BARRA DE NAVEGACIÓN
+   ========================================================================== */
+
+.app-navbar {
+    background: rgba(251, 249, 246, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1.1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-family: "Fraunces Local", "Fraunces", serif;
+    font-weight: 700;
+    font-size: 1.45rem;
+    color: var(--color-primario);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+}
+
+.brand-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-cuaternario) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.35rem;
+    box-shadow: 0 4px 14px rgba(100, 99, 140, 0.28);
+}
+
+.brand-logo-img {
+    height: 40px;
+    width: auto;
+    max-height: 42px;
+    object-fit: contain;
+    display: block;
+    transition: var(--transition);
+}
+
+/* Botón Hamburguesa Personalizado */
+.custom-toggler {
+    border: 1.5px solid var(--border-color);
+    padding: 0.45rem 0.75rem;
+    border-radius: 12px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(100, 99, 140, 0.08);
+    transition: var(--transition);
+}
+
+.custom-toggler:hover {
+    background-color: #f7f6f2;
+    border-color: var(--color-primario);
+}
+
+.custom-toggler:focus {
+    box-shadow: 0 0 0 3px var(--color-primario-light);
+    outline: none;
+}
+
+.custom-toggler .navbar-toggler-icon {
+    width: 24px;
+    height: 24px;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%2364638c' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.4' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.nav-links-list {
+    display: flex;
+    align-items: center;
+    gap: 2.2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-item-link {
+    font-family: "DM Sans Local", "DM Sans", sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    position: relative;
+    padding: 0.4rem 0.2rem;
+    transition: var(--transition);
+    display: inline-block;
+}
+
+.nav-item-link:hover {
+    color: var(--color-primario);
+}
+
+.nav-item-link.active {
+    color: var(--color-primario);
+    font-weight: 700;
+}
+
+.nav-item-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--color-primario);
+    border-radius: 3px;
+    box-shadow: 0 2px 6px rgba(100, 99, 140, 0.35);
+}
+
+/* ==========================================================================
+   BOTONES
+   ========================================================================== */
+
+.btn-custom {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.85rem 2.2rem;
+    font-family: "DM Sans Local", "DM Sans", sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    border-radius: var(--border-radius-pill);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(100, 99, 140, 0.2);
+}
+
+.btn-custom-primary {
+    background-color: var(--color-primario);
+    color: #ffffff;
+}
+
+.btn-custom-primary:hover {
+    background-color: #525175;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(100, 99, 140, 0.3);
+}
+
+.btn-custom-secondary {
+    background-color: var(--color-secundario);
+    color: #2b2b2b;
+}
+
+.btn-custom-secondary:hover {
+    background-color: #e59f28;
+    color: #2b2b2b;
+    transform: translateY(-2px);
+}
+
+.btn-custom-outline {
+    background: transparent;
+    border: 1.5px solid var(--color-primario);
+    color: var(--color-primario);
+}
+
+.btn-custom-outline:hover {
+    background-color: var(--color-primario);
+    color: #ffffff;
+}
+
+.btn-custom-light {
+    background-color: #ffffff;
+    color: var(--color-primario);
+    box-shadow: var(--shadow-soft);
+}
+
+.btn-custom-light:hover {
+    background-color: var(--color-primario);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   PAGE 1 — HOME / INICIO
+   ========================================================================== */
+
+.hero-home {
+    padding: 4.5rem 0 3.5rem;
+    position: relative;
+}
+
+.hero-tag {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-cuaternario);
+    margin-bottom: 1rem;
+    background: var(--color-cuaternario-light);
+    padding: 0.35rem 0.9rem;
+    border-radius: var(--border-radius-pill);
+}
+
+.hero-title {
+    font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+    line-height: 1.08;
+    margin-bottom: 1.5rem;
+    color: var(--color-primario);
+    text-transform: uppercase;
+}
+
+.hero-desc {
+    font-size: 1.12rem;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin-bottom: 2rem;
+}
+
+.hero-img-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.hero-organic-blob {
+    position: absolute;
+    width: 112%;
+    height: 112%;
+    top: -6%;
+    right: -4%;
+    background: linear-gradient(135deg, rgba(251, 178, 54, 0.35) 0%, rgba(131, 149, 131, 0.3) 100%);
+    border-radius: 63% 37% 54% 46% / 49% 44% 56% 51%;
+    filter: blur(18px);
+    z-index: 1;
+    transform: rotate(-5deg);
+    transition: var(--transition);
+}
+
+.hero-img {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(100, 99, 140, 0.18);
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.hero-img-wrapper:hover .hero-img {
+    transform: translateY(-5px) scale(1.015);
+    box-shadow: 0 26px 60px rgba(100, 99, 140, 0.24);
+}
+
+/* 4 Ejes / Tarjetas en Home */
+.section-features {
+    padding: 3rem 0 5rem;
+}
+
+.axis-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-card);
+    padding: 2.2rem 1.6rem 2rem;
+    text-align: center;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.axis-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 25%;
+    width: 50%;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--card-accent, var(--color-primario));
+    transition: var(--transition);
+}
+
+.axis-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(100, 99, 140, 0.28);
+}
+
+.axis-card:hover::after {
+    left: 15%;
+    width: 70%;
+}
+
+.axis-icon-circle {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: var(--icon-bg, var(--color-primario-light));
+    color: var(--icon-color, var(--color-primario));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    margin-bottom: 1.25rem;
+    transition: var(--transition);
+}
+
+.axis-card:hover .axis-icon-circle {
+    transform: scale(1.08) rotate(4deg);
+}
+
+.axis-title {
+    font-size: 1.35rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-primario);
+}
+
+.axis-text {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   PAGE 2 — TEST
+   ========================================================================== */
+
+.page-test-container {
+    padding: 3.5rem 0 5rem;
+    position: relative;
+}
+
+
+
+
+.test-side-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-card);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.test-side-img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 1.2rem;
+}
+
+.test-quote {
+    font-family: "Fraunces Local", "Fraunces", serif;
+    font-style: italic;
+    color: var(--color-primario);
+    font-size: 1.15rem;
+    line-height: 1.4;
+    text-align: center;
+    margin: auto 0 0.5rem;
+    padding: 0 0.5rem;
+}
+
+/* Tarjeta principal del Test */
+.test-box-main {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-card);
+    padding: 2.8rem 2.5rem;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    z-index: 2;
+}
+
+.test-box-title {
+    font-size: 2.2rem;
+    margin-bottom: 0.35rem;
+    color: var(--color-primario);
+}
+
+.test-box-subtitle {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 1.8rem;
+}
+
+/* Barra de progreso */
+.test-progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 0.6rem;
+}
+
+.test-progress-bar-container {
+    height: 8px;
+    background: #eae8e3;
+    border-radius: var(--border-radius-pill);
+    overflow: hidden;
+    margin-bottom: 2.2rem;
+}
+
+.test-progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-secundario) 0%, var(--color-cuaternario) 100%);
+    border-radius: var(--border-radius-pill);
+    transition: width 0.4s ease;
+}
+
+.test-question-title {
+    font-family: "Fraunces Local", "Fraunces", serif;
+    font-size: 1.35rem;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+/* Opciones de respuesta */
+.test-options-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-bottom: 2.5rem;
+}
+
+.test-option-label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.4rem;
+    background: #f7f6f3;
+    border: 1.5px solid transparent;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: var(--transition);
+    user-select: none;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.test-option-label:hover {
+    background: #f0eeea;
+    border-color: rgba(100, 99, 140, 0.25);
+}
+
+.test-option-label input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #b5b3c2;
+    border-radius: 50%;
+    outline: none;
+    cursor: pointer;
+    transition: var(--transition);
+    display: grid;
+    place-content: center;
+    margin: 0;
+}
+
+.test-option-label input[type="radio"]::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    transform: scale(0);
+    transition: 0.2s transform ease-in-out;
+    background-color: var(--color-primario);
+}
+
+.test-option-label input[type="radio"]:checked {
+    border-color: var(--color-primario);
+}
+
+.test-option-label input[type="radio"]:checked::before {
+    transform: scale(1);
+}
+
+.test-option-label.selected {
+    background: var(--color-primario-light);
+    border-color: var(--color-primario);
+    color: var(--color-primario);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   PAGE 3 — RESULTADOS
+   ========================================================================== */
+
+/* Contenedor principal */
+.page-results-container {
+    padding: 3.5rem 0 5rem;
+    position: relative;
+}
+
+
+
+.footer-results .container {
+    position: relative;
+    z-index: 1;
+}
+
+
+.results-side-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-card);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.results-side-img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 1.2rem;
+}
+
+.results-quote {
+    font-family: "Fraunces Local", "Fraunces", serif;
+    font-style: italic;
+    color: var(--color-primario);
+    font-size: 1.15rem;
+    line-height: 1.4;
+    text-align: center;
+    margin: auto 0 0.5rem;
+    padding: 0 0.5rem;
+}
+
+/* Tarjeta Centro - Resultado Principal */
+.results-main-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-card);
+    padding: 2.8rem 2.4rem;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.results-tag {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-terciario);
+    margin-bottom: 0.6rem;
+}
+
+.results-main-title {
+    font-size: 2.3rem;
+    color: var(--color-primario);
+    margin-bottom: 1.2rem;
+}
+
+.results-badge-eje {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--color-primario);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.55rem 1.3rem;
+    border-radius: var(--border-radius-pill);
+    margin-bottom: 1.8rem;
+    width: fit-content;
+    box-shadow: 0 4px 12px rgba(100, 99, 140, 0.25);
+}
+
+.results-desc-lead {
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.results-desc-sub {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 2.2rem;
+    line-height: 1.6;
+}
+
+/* Columna Derecha - Detalle y Asistencia */
+.results-detail-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-card);
+    padding: 2.2rem 1.8rem;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.results-detail-title {
+    font-size: 1.35rem;
+    color: var(--color-primario);
+    margin-bottom: 1.6rem;
+}
+
+.detail-metric-item {
+    margin-bottom: 1.25rem;
+}
+
+.metric-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.4rem;
+}
+
+.metric-progress-bg {
+    height: 9px;
+    background: #eae8e3;
+    border-radius: var(--border-radius-pill);
+    overflow: hidden;
+}
+
+.metric-progress-fill {
+    height: 100%;
+    border-radius: var(--border-radius-pill);
+    transition: width 1s ease;
+}
+
+/* Tarjeta "¿Querés hablar?" */
+.help-card-box {
+    margin-top: auto;
+    background: #f7f6f2;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.2rem 1.4rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    transition: var(--transition);
+}
+
+.help-card-box:hover {
+    border-color: var(--color-primario);
+    background: #f2f0eb;
+}
+
+.help-icon-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--color-primario);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.help-title {
+    font-family: "Fraunces Local", "Fraunces", serif;
+    font-size: 1.1rem;
+    color: var(--color-primario);
+    margin-bottom: 0.2rem;
+}
+
+.help-text {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+}
+
+.help-link {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--color-cuaternario);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+
+
+/* ==========================================================================
+   PAGE 4 — PAUSA
+   ========================================================================== */
+
+.page-pause-container {
+    padding: 3.5rem 0 5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Texturas orgánicas de fondo Página 4 */
+
+.decor-texture-pause-top-left {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 190px;
+    max-width: 16vw;
+    height: auto;
+    object-fit: contain;
+    opacity: 0.85;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+}
+
+.decor-texture-pause-right,
+
+.page-pause-container {
+    position: relative;
+    overflow: visible;
+    padding-bottom: 180px;
+}
+
+
+
+
+
+.pause-hero-center {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 3.5rem;
+}
+
+.pause-leaf-img {
+    width: 140px;
+    height: auto;
+    margin-bottom: 1.5rem;
+    filter: drop-shadow(0 8px 20px rgba(131, 149, 131, 0.25));
+    animation: gentleFloat 4s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.pause-title {
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    letter-spacing: 0.08em;
+    color: var(--color-primario);
+    margin-bottom: 0.75rem;
+}
+
+.pause-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Widget interactivo de respiración en Página 4 */
+.breathing-widget {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-card);
+    padding: 1.8rem;
+    max-width: 440px;
+    margin: 2rem auto 0;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.breathing-circle {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--color-terciario-light) 0%, rgba(131, 149, 131, 0.3) 100%);
+    border: 2px solid var(--color-terciario);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primario);
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-transform: uppercase;
+    transition: transform 4s ease-in-out;
+}
+
+.breathing-circle.expand {
+    transform: scale(1.35);
+}
+
+.breathing-circle.contract {
+    transform: scale(0.9);
+}
+
+/* 4 Tarjetas de Acción en Pausa */
+.pause-cards-grid {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 3.5rem;
+}
+
+.pause-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-card);
+    padding: 2.2rem 1.6rem 2rem;
+    text-align: center;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+    position: relative;
+}
+
+.pause-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(100, 99, 140, 0.3);
+}
+
+.pause-card-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--icon-bg, var(--color-terciario-light));
+    color: var(--icon-color, var(--color-terciario));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 1.25rem;
+    transition: var(--transition);
+}
+
+.pause-card:hover .pause-card-icon {
+    transform: scale(1.1);
+}
+
+.pause-card-title {
+    font-size: 1.35rem;
+    color: var(--color-primario);
+    margin-bottom: 0.6rem;
+}
+
+.pause-card-desc {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Botón inferior Volver al Inicio */
+.pause-bottom-action {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.btn-pause-home {
+    background-color: var(--color-primario);
+    color: #ffffff;
+    padding: 1.05rem 3rem;
+    font-size: 1.05rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.btn-pause-home:hover {
+    background-color: #525175;
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(100, 99, 140, 0.35);
+}
+
+/* ==========================================================================
+   FORMULARIO DE CONTACTO Y CIERRE — NETLIFY FORMS
+   ========================================================================== */
+
+.pause-contact-section {
+    position: relative;
+    z-index: 2;
+    margin-top: 3.5rem;
+    margin-bottom: 3.5rem;
+}
+
+.contact-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-card);
+    padding: 3rem 2.5rem;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+}
+
+.contact-tag {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-cuaternario);
+    background-color: var(--color-cuaternario-light);
+    padding: 0.35rem 1.1rem;
+    border-radius: var(--border-radius-pill);
+    margin-bottom: 0.75rem;
+}
+
+.contact-title {
+    font-family: "Fraunces Local", "Fraunces", Georgia, serif;
+    font-size: 2.1rem;
+    color: var(--color-primario);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.contact-desc {
+    font-size: 0.98rem;
+    color: var(--text-muted);
+    max-width: 580px;
+    margin: 0 auto;
+}
+
+.contact-card .form-label {
+    font-family: "DM Sans Local", "DM Sans", sans-serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--text-primary);
+    margin-bottom: 0.4rem;
+}
+
+.contact-card .form-control,
+.contact-card .form-select {
+    border: 1.5px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    background-color: #ffffff;
+    transition: var(--transition);
+}
+
+.contact-card .form-control:focus,
+.contact-card .form-select:focus {
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 4px var(--color-primario-light);
+    outline: none;
+}
+
+.contact-card .form-control::placeholder {
+    color: var(--text-light);
+    opacity: 0.8;
+}
+
+.contact-card .form-check-input {
+    border-color: var(--border-color);
+    width: 1.15em;
+    height: 1.15em;
+    margin-top: 0.2em;
+    cursor: pointer;
+}
+
+.contact-card .form-check-input:checked {
+    background-color: var(--color-primario);
+    border-color: var(--color-primario);
+}
+
+.contact-card .form-check-input:focus {
+    box-shadow: 0 0 0 3px var(--color-primario-light);
+}
+
+.contact-card .form-check-label {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+    cursor: pointer;
+}
+
+.contact-card .btn-submit-contact {
+    background: linear-gradient(135deg, var(--color-primario) 0%, #525175 100%);
+    color: #ffffff;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    border: none;
+    border-radius: var(--border-radius-pill);
+    padding: 0.95rem 2.5rem;
+    font-size: 0.98rem;
+    box-shadow: 0 8px 24px rgba(100, 99, 140, 0.25);
+    transition: var(--transition);
+}
+
+.contact-card .btn-submit-contact:hover {
+    background: linear-gradient(135deg, #525175 0%, var(--color-primario) 100%);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(100, 99, 140, 0.35);
+}
+
+/* ==========================================================================
+   MODAL DE AYUDA / ASISTENCIA
+   ========================================================================== */
+
+.modal-content-custom {
+    background-color: var(--bg-card);
+    border-radius: var(--border-radius-card);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    padding: 1.5rem;
+}
+
+.modal-title-custom {
+    font-family: "Fraunces Local", "Fraunces", serif;
+    color: var(--color-primario);
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
+.app-footer {
+    margin-top: auto;
+    background: #f4f2ee;
+    border-top: 1px solid var(--border-color);
+    padding: 1.6rem 0;
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        background: #ffffff;
+        border: 1px solid var(--border-color);
+        border-radius: 18px;
+        padding: 1.25rem 1rem;
+        margin-top: 1rem;
+        box-shadow: 0 14px 35px rgba(100, 99, 140, 0.12);
+        animation: fadeInMenu 0.25s ease-out;
+    }
+
+    @keyframes fadeInMenu {
+        from {
+            opacity: 0;
+            transform: translateY(-8px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .nav-links-list {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+        width: 100%;
+    }
+
+    .nav-item-link {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 0.75rem 1rem;
+        border-radius: 10px;
+        font-size: 0.88rem;
+    }
+
+    .nav-item-link:hover {
+        background-color: #f7f6f2;
+    }
+
+    .nav-item-link.active {
+        background-color: var(--color-primario-light);
+        color: var(--color-primario);
+    }
+
+    .nav-item-link.active::after {
+        display: none;
+    }
+
+    .hero-home {
+        padding: 3rem 0;
+        text-align: center;
+    }
+
+    .hero-desc {
+        margin: 0 auto 2rem;
+    }
+
+    .hero-img-wrapper {
+        margin-top: 2.5rem;
+    }
+
+    .test-side-card,
+    .results-side-card {
+        margin-bottom: 2rem;
+    }
+
+    .test-side-img,
+    .results-side-img {
+        height: 260px;
+    }
+}
+
+@media (max-width: 767px) {
+    .app-navbar {
+        padding: 0.8rem 0;
+    }
+
+    .brand-logo-img {
+        height: 32px;
+    }
+
+    .decor-texture-pause-top-left {
+        width: 100px;
+        opacity: 0.5;
+    }
+
+    .decor-texture-pause-right,
+    .decor-texture-pause-top-right {
+        width: 110px;
+        top: 10px;
+        right: -5px;
+        opacity: 0.6;
+    }
+
+    .decor-texture-pause-bottom-right {
+        width: 130px;
+        bottom: -10px;
+        right: -5px;
+        opacity: 0.6;
+    }
+
+    .test-box-main,
+    .results-main-card,
+    .results-detail-card {
+        padding: 1.8rem 1.4rem;
+    }
+
+    .contact-card {
+        padding: 2.2rem 1.25rem;
+    }
+
+    .contact-title {
+        font-size: 1.7rem;
+    }
+
+    .hero-title {
+        font-size: 2.1rem;
+    }
+
+    .btn-custom {
+        width: 100%;
+    }
+}

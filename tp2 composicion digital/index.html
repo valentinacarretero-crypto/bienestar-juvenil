@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Cuánto estás cargando? — Inicio | Cuidá tu bienestar</title>
+  <meta name="description" content="Espacio de reflexión y diagnóstico sobre la sobrecarga mental, presión académica y bienestar emocional.">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Estilos personalizados -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navegación Principal -->
+  <nav class="navbar navbar-expand-lg app-navbar">
+    <div class="container">
+      <a href="index.html" class="brand-logo navbar-brand me-0" title="Ir al inicio - Mentora">
+        <img src="imgs/Logotipo.png" alt="Mentora" class="brand-logo-img">
+      </a>
+
+      <!-- Botón Hamburguesa Responsive -->
+      <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsiveMenu" aria-controls="navbarResponsiveMenu" aria-expanded="false" aria-label="Abrir navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Menú Desplegable -->
+      <div class="collapse navbar-collapse justify-content-end" id="navbarResponsiveMenu">
+        <ul class="navbar-nav nav-links-list">
+          <li class="nav-item"><a href="index.html" class="nav-link nav-item-link active">INICIO</a></li>
+          <li class="nav-item"><a href="html/pagina2.html" class="nav-link nav-item-link">TEST</a></li>
+          <li class="nav-item"><a href="html/pagina3.html" class="nav-link nav-item-link">RESULTADOS</a></li>
+          <li class="nav-item"><a href="html/pagina4.html" class="nav-link nav-item-link">PAUSA</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-home">
+      <div class="container">
+        <div class="row align-items-center">
+          <!-- Columna Texto -->
+          <div class="col-lg-5 col-xl-5 mb-4 mb-lg-0">
+            <span class="hero-tag">Cuidá tu bienestar</span>
+            <h1 class="hero-title">¿CUÁNTO ESTÁS CARGANDO?</h1>
+            <p class="hero-desc">
+              La sobrecarga cotidiana y académica muchas veces se normaliza hasta transformarse en agotamiento. Identificá qué factores están pesando más en tu día a día y descubrí herramientas prácticas para recuperar el equilibrio.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="html/pagina2.html" class="btn-custom btn-custom-primary" id="btn-hero-test">
+                <span>Comenzar Test</span>
+                <i class="bi bi-arrow-right"></i>
+              </a>
+              <a href="html/pagina4.html" class="btn-custom btn-custom-outline">
+                <span>Tomar una Pausa</span>
+                <i class="bi bi-pause-circle"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Columna Collage / Ilustración -->
+          <div class="col-lg-7 col-xl-7 ps-lg-4">
+            <div class="hero-img-wrapper">
+              <div class="hero-organic-blob"></div>
+              <img src="imgs/img1.webp" alt="Ilustración collage sobrecarga mental y estudio" class="hero-img img-fluid">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 4 Ejes / Dimensiones -->
+    <section class="section-features">
+      <div class="container">
+        <div class="row g-4">
+          <!-- Eje 1: Presión -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="axis-card" style="--card-accent: var(--color-primario); --icon-bg: var(--color-primario-light); --icon-color: var(--color-primario);">
+              <div class="axis-icon-circle">
+                <i class="bi bi-speedometer2"></i>
+              </div>
+              <h3 class="axis-title">Presión</h3>
+              <p class="axis-text">
+                Demandas académicas, plazos urgentes y autoexigencia que limitan tu descanso y disfrute.
+              </p>
+            </div>
+          </div>
+
+          <!-- Eje 2: Saturación -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="axis-card" style="--card-accent: var(--color-secundario); --icon-bg: var(--color-secundario-light); --icon-color: #d18d18;">
+              <div class="axis-icon-circle">
+                <i class="bi bi-layers-half"></i>
+              </div>
+              <h3 class="axis-title">Saturación</h3>
+              <p class="axis-text">
+                Exceso de estímulos constantes, acumulación de tareas simultáneas y niebla mental.
+              </p>
+            </div>
+          </div>
+
+          <!-- Eje 3: Comparación -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="axis-card" style="--card-accent: var(--color-terciario); --icon-bg: var(--color-terciario-light); --icon-color: var(--color-terciario);">
+              <div class="axis-icon-circle">
+                <i class="bi bi-people"></i>
+              </div>
+              <h3 class="axis-title">Comparación</h3>
+              <p class="axis-text">
+                Medir tus tiempos con los avances ajenos en redes y dudar del valor de tu propio camino.
+              </p>
+            </div>
+          </div>
+
+          <!-- Eje 4: Incertidumbre -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="axis-card" style="--card-accent: var(--color-cuaternario); --icon-bg: var(--color-cuaternario-light); --icon-color: var(--color-cuaternario);">
+              <div class="axis-icon-circle">
+                <i class="bi bi-compass"></i>
+              </div>
+              <h3 class="axis-title">Incertidumbre</h3>
+              <p class="axis-text">
+                Dudas sobre el futuro laboral, sensación de falta de control y sobreanálisis en las decisiones.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="container">
+      <p class="mb-0">Composición Digital — TP2 &copy; 2026. Proyecto de Bienestar Emocional y Salud Mental Universitaria.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
